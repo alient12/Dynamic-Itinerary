@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "summer-example",
+  "title": "Nord • Summer example",
+  "destination": "Montréal",
+  "locationSuffix": "Montréal, Canada",
+  "timeZone": "America/Toronto",
+  "theme": "summer",
+  "brandSubtitle": "MONTRÉAL / EXAMPLE",
+  "hero": {
+    "eyebrow": "10 — 12 July · Sample summer trip",
+    "greeting": "Salut,",
+    "heading": "Montréal.",
+    "route": "A three-day example",
+    "details": [
+      "2 travellers",
+      "2 nights"
+    ]
+  },
+  "days": [
+    {
+      "date": "2027-07-10",
+      "label": "Old Montréal",
+      "previewTime": "10:15"
+    },
+    {
+      "date": "2027-07-11",
+      "label": "Mount Royal",
+      "previewTime": "12:00"
+    },
+    {
+      "date": "2027-07-12",
+      "label": "Departure",
+      "previewTime": "09:00"
+    }
+  ],
+  "locations": {
+    "oldPort": "Old Port, Montréal, Canada",
+    "mountRoyal": "Mount Royal Park, Montréal, Canada",
+    "station": "Montréal Central Station, Montréal, Canada"
+  },
+  "blocks": [
+    {
+      "id": "arrival",
+      "day": 0,
+      "items": [
+        {
+          "id": "arrive",
+          "name": "Arrive in Montréal (example)",
+          "fixed": true,
+          "start": "08:00",
+          "end": "09:30",
+          "place": "station",
+          "type": "transport"
+        }
+      ]
+    },
+    {
+      "id": "oldCity",
+      "day": 0,
+      "start": "09:30",
+      "limit": "16:00",
+      "items": [
+        {
+          "id": "cafe",
+          "name": "Coffee and breakfast",
+          "dur": 45,
+          "min": 20,
+          "type": "dining",
+          "place": "oldPort",
+          "group": "morning",
+          "removable": true
+        },
+        {
+          "id": "oldPortWalk",
+          "name": "Old Port stroll",
+          "dur": 90,
+          "min": 30,
+          "type": "sightseeing",
+          "place": "oldPort",
+          "group": "morning",
+          "removable": true
+        },
+        {
+          "id": "lunchExample",
+          "name": "Lunch break",
+          "dur": 60,
+          "min": 30,
+          "type": "dining",
+          "place": "oldPort",
+          "group": "morning",
+          "removable": true
+        }
+      ]
+    },
+    {
+      "id": "parkDay",
+      "day": 1,
+      "start": "09:00",
+      "limit": "17:00",
+      "items": [
+        {
+          "id": "mountRoyalWalk",
+          "name": "Mount Royal walk",
+          "dur": 120,
+          "min": 60,
+          "type": "leisure",
+          "place": "mountRoyal",
+          "group": "outdoors",
+          "removable": true
+        },
+        {
+          "id": "picnic",
+          "name": "Picnic",
+          "dur": 60,
+          "min": 30,
+          "type": "dining",
+          "place": "mountRoyal",
+          "group": "outdoors",
+          "removable": true
+        }
+      ]
+    },
+    {
+      "id": "lastMorning",
+      "day": 2,
+      "start": "08:00",
+      "limit": "11:30",
+      "items": [
+        {
+          "id": "packExample",
+          "name": "Pack and check out",
+          "dur": 45,
+          "min": 20,
+          "type": "logistics"
+        },
+        {
+          "id": "stationExample",
+          "name": "Head to station",
+          "dur": 45,
+          "min": 30,
+          "type": "transport",
+          "place": "station"
+        }
+      ]
+    },
+    {
+      "id": "returnTrain",
+      "day": 2,
+      "items": [
+        {
+          "id": "departExample",
+          "name": "Departure (example, not booked)",
+          "fixed": true,
+          "start": "11:30",
+          "end": "13:00",
+          "place": "station",
+          "type": "transport",
+          "routeMode": "none"
+        }
+      ]
+    }
+  ],
+  "checklist": [
+    {
+      "id": "reservation",
+      "label": "Confirm reservations"
+    },
+    {
+      "id": "water",
+      "label": "Water bottle"
+    },
+    {
+      "id": "sunscreen",
+      "label": "Sunscreen"
+    },
+    {
+      "id": "charger",
+      "label": "Portable charger"
+    }
+  ],
+  "bookings": [
+    {
+      "name": "Transport",
+      "detail": "Example times only · not a real ticket",
+      "icon": "clock",
+      "status": "To confirm",
+      "highlight": true
+    }
+  ],
+  "credits": [],
+  "bookingNote": "Demonstration itinerary, not researched or booked. Replace the activities, images, dates and reservations with your own trip.",
+  "mapCoordinates": {
+    "oldPort": [
+      45.5058,
+      -73.5515
+    ],
+    "mountRoyal": [
+      45.501553,
+      -73.593338
+    ],
+    "station": [
+      45.4996,
+      -73.5668
+    ]
+  },
+  "mapCenter": {
+    "coordinates": [
+      45.5058,
+      -73.567
+    ],
+    "zoom": 13
+  },
+  "mapNote": "Illustrative locations for the sample trip."
+}

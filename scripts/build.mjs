@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createModel} from '../model-core.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const config=JSON.parse(read('public/trip.json'));createModel(config);
+const embedded=JSON.stringify(config).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
+const sample=JSON.stringify(JSON.parse(read('public/trips/summer-example.json'))).replaceAll('<','\\u003c');
+const skillZip=fs.readFileSync(path.join(root,'src/nord-itinerary-json.zip')).toString('base64');
+const model=read('model-core.mjs').replace(/^export /gm,'');
+const catalog=read('catalog.mjs').split('export async function loadCatalog')[0].replace(/^import .*;\n/gm,'').replace(/^export /gm,'').replaceAll('defaultTrip','EMBEDDED_TRIP').replaceAll('summerTrip','EMBEDDED_SAMPLE');
+const html=read('src/shell.html').replace('<!-- GENERATED SCRIPT -->',()=>'<script type="module">\nconst EMBEDDED_TRIP='+embedded+';\nconst EMBEDDED_SAMPLE='+sample+';\nconst EMBEDDED_NORD_SKILL_ZIP='+JSON.stringify(skillZip)+';\n/* MODEL */\n'+model+'\n/* CATALOG */\n'+catalog+'\n/* MAP */\n'+read('src/map.js')+'\n/* APP */\n'+read('src/app.js')+'\n/* ADMIN */\n'+read('src/admin.js')+'\n</script>');
+fs.writeFileSync(path.join(root,'public/index.html'),html);
+console.log('Built standalone HTML using '+config.id);

@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": 1,
+  "id": "quebec-2027-01-04",
+  "title": "Nord • Québec 2027",
+  "destination": "Québec",
+  "locationSuffix": "Québec, Canada",
+  "timeZone": "America/Toronto",
+  "clockLabel": "Québec time",
+  "theme": "winter",
+  "brandSubtitle": "QUÉBEC / 2027",
+  "tripLabel": "Jan 4–5",
+  "hero": {
+    "eyebrow": "04 — 05 January · Winter escape",
+    "greeting": "Bonjour,",
+    "heading": "Québec.",
+    "route": "Montréal → Québec City",
+    "details": [
+      "2 travellers",
+      "1 night"
+    ],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Ch%C3%A2teau_Frontenac_at_blue_hour_in_winter%2C_Quebec_City.jpg/960px-Ch%C3%A2teau_Frontenac_at_blue_hour_in_winter%2C_Quebec_City.jpg"
+  },
+  "days": [
+    {
+      "date": "2027-01-04",
+      "shortLabel": "Mon 04",
+      "label": "Old Québec",
+      "title": "Monday, 4 January",
+      "previewLabel": "Jan 4",
+      "previewTime": "13:35"
+    },
+    {
+      "date": "2027-01-05",
+      "shortLabel": "Tue 05",
+      "label": "Valcartier",
+      "title": "Tuesday, 5 January",
+      "previewLabel": "Jan 5",
+      "previewTime": "10:30"
+    }
+  ],
+  "previewRange": {
+    "start": "07:00",
+    "end": "22:30"
+  },
+  "locations": {
+    "montreal": "Gare d’autocars de Montréal, 1717 Rue Berri, Montréal, QC, Canada",
+    "bus": "Gare du Palais, 320 Rue Abraham-Martin, Québec, QC, Canada",
+    "hotel": "Hilton Québec, 1100 Boulevard René-Lévesque Est, Québec, QC, Canada",
+    "lunch": "Rue Saint-Jean, Québec, QC, Canada",
+    "parliament": "Hôtel du Parlement, 1045 Rue des Parlementaires, Québec, QC, Canada",
+    "chateau": "Fairmont Le Château Frontenac, 1 Rue des Carrières, Québec, QC, Canada",
+    "slide": "Au 1884 Toboggan Slide, Terrasse Dufferin, Québec, QC, Canada",
+    "lower": "Quartier Petit Champlain, Québec, QC, Canada",
+    "royale": "Place Royale, Québec, QC, Canada",
+    "rink": "Patinoire de la place D’Youville, 995 Place D’Youville, Québec, QC, Canada",
+    "kiosk": "Centre Infotouriste de Québec, 12 Rue Sainte-Anne, Québec, QC, Canada",
+    "val": "Village Vacances Valcartier, 2280 Boulevard Valcartier, Saint-Gabriel-de-Valcartier, QC, Canada",
+    "ice": "Hôtel de Glace, 2280 Boulevard Valcartier, Saint-Gabriel-de-Valcartier, QC, Canada"
+  },
+  "blocks": [
+    {
+      "id": "d1bus",
+      "day": 0,
+      "items": [
+        {
+          "id": "board1",
+          "name": "Board in Montréal",
+          "start": "07:30",
+          "end": "08:00",
+          "dur": 30,
+          "min": 30,
+          "place": "montreal",
+          "icon": "bus",
+          "desc": "Arrive 30 minutes early. Check ticket and boarding gate.",
+          "fixed": true,
+          "type": "transport",
+          "removable": false,
+          "subtitle": "30 min boarding margin",
+          "routeMode": "walk"
+        },
+        {
+          "id": "ride1",
+          "name": "Montréal → Québec",
+          "start": "08:00",
+          "end": "11:15",
+          "dur": 195,
+          "min": 195,
+          "place": "bus",
+          "icon": "bus",
+          "desc": "Orléans Express · confirmed departure 08:00, arrival 11:15.",
+          "fixed": true,
+          "type": "transport",
+          "removable": false,
+          "routeMode": "drive"
+        }
+      ]
+    },
+    {
+      "id": "d1arrival",
+      "day": 0,
+      "start": "11:15",
+      "limit": "12:00",
+      "items": [
+        {
+          "id": "walk1",
+          "name": "Walk to Hilton",
+          "dur": 30,
+          "min": 20,
+          "place": "hotel",
+          "icon": "walk",
+          "desc": "About 1.4 km uphill; allow extra time for snow.",
+          "group": "",
+          "fixed": false,
+          "type": "transport",
+          "removable": false,
+          "routeMode": "walk"
+        },
+        {
+          "id": "drop",
+          "name": "Leave luggage at Hilton",
+          "dur": 15,
+          "min": 10,
+          "place": "hotel",
+          "icon": "bag",
+          "desc": "Confirm luggage storage before travelling.",
+          "group": "",
+          "fixed": false,
+          "type": "logistics",
+          "removable": false
+        }
+      ]
+    },
+    {
+      "id": "d1city",
+      "day": 0,
+      "start": "12:00",
+      "limit": "22:30",
+      "items": [
+        {
+          "id": "lunch",
+          "name": "Lunch on Rue Saint-Jean",
+          "dur": 40,
+          "min": 20,
+          "place": "lunch",
+          "icon": "food",
+          "desc": "A quick warm lunch; allow time to order.",
+          "group": "historic",
+          "fixed": false,
+          "type": "dining",
+          "removable": false,
+          "moveBlocks": [
+            "d1city",
+            "d2city"
+          ]
+        },
+        {
+          "id": "parl",
+          "name": "Parliament & Saint-Louis Gate",
+          "dur": 20,
+          "min": 15,
+          "place": "parliament",
+          "icon": "landmark",
+          "desc": "Exterior photos and Fontaine de Tourny; walking included.",
+          "group": "historic",
+          "fixed": false,
+          "type": "sightseeing",
+          "removable": true,
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Parliament_Building_of_Quebec_in_the_snow_from_the_Marie-Guyart_Building%2C_2011.jpg/330px-Parliament_Building_of_Quebec_in_the_snow_from_the_Marie-Guyart_Building%2C_2011.jpg",
+          "subtitle": "Fontaine de Tourny · city walls",
+          "moveBlocks": [
+            "d1city",
+            "d2city"
+          ]
+        },
+        {
+          "id": "chateau",
+          "name": "Château Frontenac",
+          "dur": 35,
+          "min": 20,
+          "place": "chateau",
+          "icon": "landmark",
+          "desc": "20 min approach · 15 min exterior photos and Dufferin Terrace.",
+          "group": "historic",
+          "fixed": false,
+          "type": "sightseeing",
+          "removable": false,
+          "image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Ch%C3%A2teau_Frontenac01.jpg",
+          "subtitle": "Dufferin Terrace · exterior photos",
+          "moveBlocks": [
+            "d1city",
+            "d2city"
+          ]
+        },
+        {
+          "id": "slide",
+          "name": "Au 1884 Toboggan Slide",
+          "dur": 75,
+          "min": 75,
+          "place": "slide",
+          "icon": "sled",
+          "desc": "60 min queue · 15 min ride and boarding. Tickets $5/person/ride on site.",
+          "group": "historic",
+          "deadline": "17:00",
+          "queue": 60,
+          "arrivalOffset": 0,
+          "latestArrival": "16:00",
+          "fixed": false,
+          "type": "leisure",
+          "removable": false,
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/People_on_an_ice_slide_at_Dufferin_Terrace.jpg/330px-People_on_an_ice_slide_at_Dufferin_Terrace.jpg",
+          "subtitle": "Dufferin Terrace · 60 min queue",
+          "deadlineMessage": "Au 1884 must be reached before ticket sales may stop at 16:00 and finish by 17:00.",
+          "moveScope": "group"
+        },
+        {
+          "id": "lower",
+          "name": "Petit-Champlain & Place Royale",
+          "dur": 50,
+          "min": 30,
+          "place": "lower",
+          "icon": "camera",
+          "desc": "Breakneck Steps, historic streets and Place Royale. Includes local walking.",
+          "group": "historic",
+          "secondary": "royale",
+          "fixed": false,
+          "type": "sightseeing",
+          "removable": true,
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Rue_du_Petit-Champlain_from_the_top_of_the_Breakneck_Steps_in_winter%2C_2011.jpg/330px-Rue_du_Petit-Champlain_from_the_top_of_the_Breakneck_Steps_in_winter%2C_2011.jpg",
+          "subtitle": "Breakneck Steps · Place Royale",
+          "secondaryLabel": "Place Royale",
+          "moveBlocks": [
+            "d1city",
+            "d2city"
+          ]
+        },
+        {
+          "id": "walkhotel",
+          "name": "Return to Hilton",
+          "dur": 30,
+          "min": 20,
+          "place": "hotel",
+          "icon": "walk",
+          "desc": "Uphill walk, allow for ice on the streets.",
+          "group": "",
+          "fixed": false,
+          "type": "transport",
+          "removable": false,
+          "routeMode": "walk"
+        },
+        {
+          "id": "checkin",
+          "name": "Check in at Hilton",
+          "dur": 30,
+          "min": 15,
+          "place": "hotel",
+          "icon": "hotel",
+          "desc": "Check-in opens at 16:00; separate beds.",
+          "group": "",
+          "earliest": "16:00",
+          "fixed": false,
+          "type": "stay",
+          "removable": false,
+          "image": "https://meetings.quebec-cite.com/sites/qda/files/styles/gallery_desktop/public/simpleview/210831_14H22-24_3845-HDR_Web_B45C6D26-C65B-4838-A55A0FADC54F6EBB_3dc64111-0d68-438e-94188b31baa7485c.jpg?itok=7k1cXbRK",
+          "subtitle": "Hilton Québec · reception"
+        },
+        {
+          "id": "pool",
+          "name": "Heated rooftop pool",
+          "dur": 60,
+          "min": 0,
+          "place": "hotel",
+          "icon": "pool",
+          "desc": "Optional; confirm opening hours at reception.",
+          "group": "",
+          "fixed": false,
+          "type": "leisure",
+          "removable": true,
+          "image": "https://tourismeautochtonequebec.blob.core.windows.net/cache/3/f/9/f/9/e/3f9f9e7659dfff83c3780f7a0c171447c9b7fef3.jpg",
+          "subtitle": "Heated outdoor rooftop",
+          "moveScope": "section",
+          "moveAfter": "checkin",
+          "moveBefore": "shower"
+        },
+        {
+          "id": "shower",
+          "name": "Shower & get ready",
+          "dur": 30,
+          "min": 15,
+          "place": "hotel",
+          "icon": "spark",
+          "desc": "Warm up and change for dinner.",
+          "group": "",
+          "fixed": false,
+          "type": "stay",
+          "removable": false
+        },
+        {
+          "id": "dinner",
+          "name": "Dinner in Old Québec",
+          "dur": 80,
+          "min": 30,
+          "place": "lunch",
+          "icon": "food",
+          "desc": "Choose a restaurant on Rue Saint-Jean.",
+          "group": "",
+          "fixed": false,
+          "type": "dining",
+          "removable": false,
+          "moveBlocks": [
+            "d1city",
+            "d2city"
+          ]
+        },
+        {
+          "id": "night",
+          "name": "Evening walk / ice skating",
+          "dur": 90,
+          "min": 0,
+          "place": "rink",
+          "icon": "skate",
+          "desc": "Optional Place D’Youville skating; rentals extra.",
+          "group": "",
+          "fixed": false,
+          "type": "leisure",
+          "removable": true,
+          "image": "https://static.quebecregion.com/media/1910528/0045a_2-petite-acs311hpub_yvestessier_cor_ok.jpg?preset=format-500-500",
+          "subtitle": "Place D’Youville · optional skating",
+          "moveBlocks": [
+            "d1city",
+            "d2city"
+          ]
+        }
+      ],
+      "showSlack": false,
+      "limitNote": "min before the evening plan limit (22:30). Check-in cannot start before 16:00."
+    },
+    {
+      "id": "d2morning",
+      "day": 1,
+      "start": "07:00",
+      "limit": "08:35",
+      "items": [
+        {
+          "id": "pack",
+          "name": "Wake up & pack",
+          "dur": 20,
+          "min": 10,
+          "place": "hotel",
+          "icon": "bag",
+          "desc": "Confirm nothing is left behind.",
+          "group": "",
+          "fixed": false,
+          "type": "logistics",
+          "removable": false
+        },
+        {
+          "id": "breakfast",
+          "name": "Breakfast",
+          "dur": 40,
+          "min": 20,
+          "place": "hotel",
+          "icon": "food",
+          "desc": "Have breakfast before leaving.",
+          "group": "",
+          "fixed": false,
+          "type": "dining",
+          "removable": false,
+          "moveScope": "section",
+          "moveAfter": "pack",
+          "moveBefore": "checkout"
+        },
+        {
+          "id": "checkout",
+          "name": "Check out & store bags",
+          "dur": 15,
+          "min": 10,
+          "place": "hotel",
+          "icon": "hotel",
+          "desc": "Check-out by noon; leave bags with the hotel.",
+          "group": "",
+          "fixed": false,
+          "type": "stay",
+          "removable": false
+        },
+        {
+          "id": "walkkiosk",
+          "name": "Walk to shuttle kiosk",
+          "dur": 20,
+          "min": 15,
+          "place": "kiosk",
+          "icon": "walk",
+          "desc": "Tourist Information Kiosk near 12 Rue Sainte-Anne; confirm voucher address.",
+          "group": "",
+          "fixed": false,
+          "type": "transport",
+          "removable": false,
+          "routeMode": "walk"
+        }
+      ]
+    },
+    {
+      "id": "d2out",
+      "day": 1,
+      "items": [
+        {
+          "id": "shuttleboard",
+          "name": "Shuttle boarding buffer",
+          "start": "08:35",
+          "end": "09:00",
+          "dur": 25,
+          "min": 25,
+          "place": "kiosk",
+          "icon": "bus",
+          "desc": "Be at your selected Tourist Information Kiosk pickup by 08:35.",
+          "fixed": true,
+          "type": "transport",
+          "removable": false,
+          "subtitle": "Tourist Information Kiosk",
+          "routeMode": "walk"
+        },
+        {
+          "id": "shuttleout",
+          "name": "Old Québec → Valcartier",
+          "start": "09:00",
+          "end": "09:45",
+          "dur": 45,
+          "min": 45,
+          "place": "val",
+          "icon": "bus",
+          "desc": "Unitours · 09:00 departure. Arrival around 09:45.",
+          "fixed": true,
+          "type": "transport",
+          "removable": false,
+          "routeMode": "drive"
+        }
+      ]
+    },
+    {
+      "id": "d2park",
+      "day": 1,
+      "start": "09:45",
+      "limit": "14:25",
+      "items": [
+        {
+          "id": "prep",
+          "name": "Admission & locker",
+          "dur": 30,
+          "min": 15,
+          "place": "val",
+          "icon": "ticket",
+          "desc": "Allow time to enter, change, and store belongings.",
+          "group": "",
+          "earliest": "09:45",
+          "fixed": false,
+          "type": "logistics",
+          "removable": false
+        },
+        {
+          "id": "himalaya",
+          "name": "Himalaya tubing",
+          "dur": 45,
+          "min": 0,
+          "place": "val",
+          "icon": "sled",
+          "desc": "Priority steep snow slides; duration includes queues.",
+          "group": "tubing",
+          "fixed": false,
+          "type": "leisure",
+          "removable": true,
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Snow_tubing_3.jpg/330px-Snow_tubing_3.jpg",
+          "subtitle": "High-speed snow tubing",
+          "photoNote": "Photo is illustrative of snow tubing, not a specific Valcartier ride.",
+          "moveScope": "section",
+          "moveAfter": "prep",
+          "moveBefore": "collect"
+        },
+        {
+          "id": "tornado",
+          "name": "Tornado",
+          "dur": 45,
+          "min": 0,
+          "place": "val",
+          "icon": "sled",
+          "desc": "Spinning group tube; duration includes queues.",
+          "group": "tubing",
+          "fixed": false,
+          "type": "leisure",
+          "removable": true,
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Snow_tubing_3.jpg/330px-Snow_tubing_3.jpg",
+          "subtitle": "Spinning group tube",
+          "photoNote": "Photo is illustrative of snow tubing, not a specific Valcartier ride.",
+          "moveScope": "section",
+          "moveAfter": "prep",
+          "moveBefore": "collect"
+        },
+        {
+          "id": "rafting",
+          "name": "Snow rafting & other slides",
+          "dur": 45,
+          "min": 0,
+          "place": "val",
+          "icon": "sled",
+          "desc": "Try the raft and shorter queues.",
+          "group": "tubing",
+          "fixed": false,
+          "type": "leisure",
+          "removable": true,
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Snow_tubing_3.jpg/330px-Snow_tubing_3.jpg",
+          "subtitle": "Group raft · regular slopes",
+          "photoNote": "Photo is illustrative of snow tubing, not a specific Valcartier ride.",
+          "moveScope": "section",
+          "moveAfter": "prep",
+          "moveBefore": "collect"
+        },
+        {
+          "id": "skating",
+          "name": "Skating trail",
+          "dur": 0,
+          "min": 0,
+          "place": "val",
+          "icon": "skate",
+          "desc": "Optional; allocate time if you want to skate. Rentals extra.",
+          "group": "tubing",
+          "fixed": false,
+          "type": "leisure",
+          "removable": true,
+          "image": "https://gcv-static.azureedge.net/media/1193/patinage-au-village-vacances-valcartier-114.jpg?height=675&mode=crop&width=1200",
+          "subtitle": "Valcartier · outdoor skating trail",
+          "moveScope": "section",
+          "moveAfter": "prep",
+          "moveBefore": "collect"
+        },
+        {
+          "id": "parklunch",
+          "name": "Lunch at Valcartier",
+          "dur": 35,
+          "min": 20,
+          "place": "val",
+          "icon": "food",
+          "desc": "Quick lunch; bring sandwiches if queues are long.",
+          "group": "",
+          "fixed": false,
+          "type": "dining",
+          "removable": false,
+          "moveScope": "section",
+          "moveAfter": "prep",
+          "moveBefore": "collect"
+        },
+        {
+          "id": "ice",
+          "name": "Hôtel de Glace",
+          "dur": 60,
+          "min": 35,
+          "place": "ice",
+          "icon": "ice",
+          "desc": "Explore ice rooms, Grand Hall, chapel, sculptures and ice bar.",
+          "group": "",
+          "fixed": false,
+          "type": "leisure",
+          "removable": false,
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Ice_Hotel_-_Hotel_de_Glace_-_Quebec_%283207820460%29.jpg/330px-Ice_Hotel_-_Hotel_de_Glace_-_Quebec_%283207820460%29.jpg",
+          "subtitle": "Ice rooms · chapel · ice bar",
+          "moveScope": "section",
+          "moveAfter": "prep",
+          "moveBefore": "collect"
+        },
+        {
+          "id": "collect",
+          "name": "Collect belongings",
+          "dur": 20,
+          "min": 15,
+          "place": "val",
+          "icon": "bag",
+          "desc": "Walk to the shuttle pickup area.",
+          "group": "",
+          "fixed": false,
+          "type": "logistics",
+          "removable": false
+        }
+      ]
+    },
+    {
+      "id": "d2back",
+      "day": 1,
+      "items": [
+        {
+          "id": "parkboard",
+          "name": "Return shuttle boarding",
+          "start": "14:25",
+          "end": "14:45",
+          "dur": 20,
+          "min": 20,
+          "place": "val",
+          "icon": "bus",
+          "desc": "Be at the pickup by 14:25. Last scheduled return departs 14:45.",
+          "fixed": true,
+          "type": "transport",
+          "removable": false,
+          "subtitle": "Last shuttle · 20 min margin",
+          "routeMode": "walk"
+        },
+        {
+          "id": "shuttleback",
+          "name": "Valcartier → Old Québec",
+          "start": "14:45",
+          "end": "15:30",
+          "dur": 45,
+          "min": 45,
+          "place": "kiosk",
+          "icon": "bus",
+          "desc": "Arrival around 15:30; actual traffic may vary.",
+          "fixed": true,
+          "type": "transport",
+          "removable": false,
+          "routeMode": "drive"
+        }
+      ]
+    },
+    {
+      "id": "d2city",
+      "day": 1,
+      "start": "15:30",
+      "limit": "17:30",
+      "items": [
+        {
+          "id": "returnwalk",
+          "name": "Delay allowance & walk to Hilton",
+          "dur": 30,
+          "min": 20,
+          "place": "hotel",
+          "icon": "walk",
+          "desc": "Extra time for shuttle delays and winter walking.",
+          "group": "",
+          "fixed": false,
+          "type": "transport",
+          "removable": false,
+          "routeMode": "walk"
+        },
+        {
+          "id": "bags",
+          "name": "Collect luggage",
+          "dur": 20,
+          "min": 10,
+          "place": "hotel",
+          "icon": "bag",
+          "desc": "Pick up bags from concierge.",
+          "group": "",
+          "fixed": false,
+          "type": "logistics",
+          "removable": false
+        },
+        {
+          "id": "snack",
+          "name": "Early dinner / coffee",
+          "dur": 40,
+          "min": 0,
+          "place": "lunch",
+          "icon": "food",
+          "desc": "Optional if running late.",
+          "group": "",
+          "fixed": false,
+          "type": "dining",
+          "removable": true,
+          "moveBlocks": [
+            "d1city",
+            "d2city"
+          ]
+        },
+        {
+          "id": "stationwalk",
+          "name": "Walk to Gare du Palais",
+          "dur": 30,
+          "min": 20,
+          "place": "bus",
+          "icon": "walk",
+          "desc": "Allow 30 minutes with bags and snow.",
+          "group": "",
+          "fixed": false,
+          "type": "transport",
+          "removable": false,
+          "routeMode": "walk"
+        }
+      ]
+    },
+    {
+      "id": "d2end",
+      "day": 1,
+      "items": [
+        {
+          "id": "board2",
+          "name": "Gare du Palais safety buffer",
+          "start": "17:30",
+          "end": "18:30",
+          "dur": 60,
+          "min": 60,
+          "place": "bus",
+          "icon": "bus",
+          "desc": "A full hour before the 18:30 bus.",
+          "fixed": true,
+          "type": "transport",
+          "removable": false,
+          "subtitle": "60 min boarding margin",
+          "routeMode": "walk"
+        },
+        {
+          "id": "ride2",
+          "name": "Québec → Montréal",
+          "start": "18:30",
+          "end": "21:30",
+          "dur": 180,
+          "min": 180,
+          "place": "montreal",
+          "icon": "bus",
+          "desc": "Orléans Express · 18:30 departure, 21:30 arrival.",
+          "fixed": true,
+          "type": "transport",
+          "removable": false,
+          "routeMode": "drive"
+        }
+      ]
+    }
+  ],
+  "checklist": [
+    {
+      "id": "tickets",
+      "label": "Bus, shuttle and Valcartier tickets"
+    },
+    {
+      "id": "hotel",
+      "label": "Hilton booking · confirm two beds"
+    },
+    {
+      "id": "storage",
+      "label": "Confirm luggage storage before/after stay"
+    },
+    {
+      "id": "pool",
+      "label": "Confirm rooftop pool hours"
+    },
+    {
+      "id": "weather",
+      "label": "Check weather, ice slide & resort conditions"
+    },
+    {
+      "id": "boots",
+      "label": "Waterproof winter boots"
+    },
+    {
+      "id": "coat",
+      "label": "Warm winter jacket"
+    },
+    {
+      "id": "pants",
+      "label": "Snow pants / waterproof trousers"
+    },
+    {
+      "id": "gloves",
+      "label": "Waterproof gloves"
+    },
+    {
+      "id": "layers",
+      "label": "Thermal layers & warm socks"
+    },
+    {
+      "id": "hat",
+      "label": "Hat & neck warmer"
+    },
+    {
+      "id": "swim",
+      "label": "Swimsuit"
+    },
+    {
+      "id": "charger",
+      "label": "Phone & portable charger"
+    },
+    {
+      "id": "snacks",
+      "label": "Snacks / water / sandwiches"
+    }
+  ],
+  "bookings": [
+    {
+      "name": "Orléans Express",
+      "detail": "Jan 4 · 08:00 / Jan 5 · 18:30",
+      "icon": "clock",
+      "status": "Booked",
+      "highlight": false,
+      "website": "https://orleansexpress.com/en/schedules-fare/montreal-quebec/"
+    },
+    {
+      "name": "Hilton Québec",
+      "detail": "Jan 4 · 16:00 check-in",
+      "icon": "bag",
+      "status": "Booked",
+      "highlight": false,
+      "website": "https://www.hilton.com/en/hotels/yqbhihh-hilton-quebec/"
+    },
+    {
+      "name": "Unitours shuttle",
+      "detail": "Jan 5 · 09:00 / 14:45 · Kiosk",
+      "icon": "clock",
+      "status": "Booked",
+      "highlight": false,
+      "website": "https://www.toursvieuxquebec.com/en/forfait/Village-Vacances-Valcartier-Shuttle"
+    },
+    {
+      "name": "Snow & Ice package",
+      "detail": "Jan 5 · Winter Playground + Hôtel de Glace",
+      "icon": "ticket",
+      "status": "Booked",
+      "highlight": false,
+      "website": "https://www.valcartier.com/en/tickets/packages-and-promotions/"
+    },
+    {
+      "name": "Au 1884",
+      "detail": "Jan 4 · $5/person/ride · 60 min queue",
+      "icon": "ticket",
+      "status": "On-site",
+      "highlight": true,
+      "website": "https://au1884.ca/toboggan-slide-tickets/"
+    }
+  ],
+  "credits": [
+    [
+      {
+        "text": "Château Frontenac",
+        "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_at_blue_hour_in_winter,_Quebec_City.jpg"
+      },
+      {
+        "text": " — Wilfredo Rodríguez · CC0"
+      }
+    ],
+    [
+      {
+        "text": "Château Frontenac winter exterior",
+        "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac01.jpg"
+      },
+      {
+        "text": " — Bernard Gagnon · "
+      },
+      {
+        "text": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    [
+      {
+        "text": "Hilton reception",
+        "url": "https://meetings.quebec-cite.com/en/businesses/hilton-quebec"
+      },
+      {
+        "text": " — source: Meet Québec City"
+      }
+    ],
+    [
+      {
+        "text": "Heated rooftop pool",
+        "url": "https://indigenousquebec.com/things-to-do/hilton-quebec"
+      },
+      {
+        "text": " — source: Indigenous Tourism Québec"
+      }
+    ],
+    [
+      {
+        "text": "Place D’Youville skating",
+        "url": "https://quebecregion.com/en/what-to-do/activities-attractions/ideas/holiday-season/christmas-light/"
+      },
+      {
+        "text": " — Yves Tessier / Québec City tourism"
+      }
+    ],
+    [
+      {
+        "text": "Valcartier skating trail",
+        "url": "https://www.valcartier.com/en/activities/winter-playground/ice-skating-trail/"
+      },
+      {
+        "text": " — source: Village Vacances Valcartier"
+      }
+    ],
+    [
+      {
+        "text": "Dufferin ice slide",
+        "url": "https://commons.wikimedia.org/wiki/File:People_on_an_ice_slide_at_Dufferin_Terrace.jpg"
+      },
+      {
+        "text": " — Wilfredo Rodríguez · "
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    [
+      {
+        "text": "Petit-Champlain",
+        "url": "https://commons.wikimedia.org/wiki/File:Rue_du_Petit-Champlain_from_the_top_of_the_Breakneck_Steps_in_winter,_2011.jpg"
+      },
+      {
+        "text": " and "
+      },
+      {
+        "text": "Parliament",
+        "url": "https://commons.wikimedia.org/wiki/File:Parliament_Building_of_Quebec_in_the_snow_from_the_Marie-Guyart_Building,_2011.jpg"
+      },
+      {
+        "text": " — Matias Garabedian · "
+      },
+      {
+        "text": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    [
+      {
+        "text": "Ice Hotel",
+        "url": "https://commons.wikimedia.org/wiki/File:Ice_Hotel_-_Hotel_de_Glace_-_Quebec_(3207820460).jpg"
+      },
+      {
+        "text": " — Simon Desmarais · "
+      },
+      {
+        "text": "CC BY-SA 2.0",
+        "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    [
+      {
+        "text": "Snow tubing",
+        "url": "https://commons.wikimedia.org/wiki/File:Snow_tubing_3.jpg"
+      },
+      {
+        "text": " (illustrative, not Valcartier) — NativeForeigner · "
+      },
+      {
+        "text": "CC BY-SA 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  ],
+  "departureActivity": "ride1",
+  "bookingNote": "This is a planning companion, not a ticket wallet. Keep your original booking confirmations accessible offline. Opening conditions and exact shuttle pickup instructions may change.",
+  "mapCoordinates": {
+    "montreal": [
+      45.516858,
+      -73.563549
+    ],
+    "bus": [
+      46.8174,
+      -71.2139
+    ],
+    "hotel": [
+      46.81,
+      -71.2159
+    ],
+    "lunch": [
+      46.81274,
+      -71.21311
+    ],
+    "parliament": [
+      46.80861,
+      -71.21417
+    ],
+    "chateau": [
+      46.811864,
+      -71.20626
+    ],
+    "slide": [
+      46.81144,
+      -71.20456
+    ],
+    "lower": [
+      46.811569,
+      -71.203522
+    ],
+    "royale": [
+      46.813139,
+      -71.202694
+    ],
+    "rink": [
+      46.812222,
+      -71.214167
+    ],
+    "kiosk": [
+      46.812943,
+      -71.205553
+    ],
+    "val": [
+      46.94275,
+      -71.474
+    ],
+    "ice": [
+      46.94282,
+      -71.47581
+    ]
+  },
+  "mapCenter": {
+    "coordinates": [
+      46.8119,
+      -71.2101
+    ],
+    "zoom": 15
+  },
+  "mapNote": "Restaurant stops are approximate Rue Saint-Jean locations. Resort activities use the Valcartier site pin unless a specific location is known. The ice hotel position can change seasonally."
+}

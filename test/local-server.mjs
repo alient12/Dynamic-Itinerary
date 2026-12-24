@@ -1,0 +1,7 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import worker from '../worker.mjs';
+const db=new DatabaseSync(':memory:');db.exec(fs.readFileSync(new URL('../schema.sql',import.meta.url),'utf8'));
+const env={ADMIN_PASSWORD:process.env.ADMIN_PASSWORD,DB:{prepare(sql){return {bind(...args){return {first:async()=>db.prepare(sql).get(...args),run:async()=>({meta:{changes:db.prepare(sql).run(...args).changes}})}}}}},ASSETS:{fetch:async(request)=>{const pathname=new URL(request.url).pathname;const file=pathname==='/'?'/index.html':pathname;if(!/^\/(?:index\.html|trip\.json|sw\.js|trips\/[a-z0-9-]+\.json)$/.test(file))return new Response('Not found',{status:404});try{return new Response(fs.readFileSync(new URL('../public'+file,import.meta.url)),{headers:{'content-type':file.endsWith('.json')?'application/json':file.endsWith('.js')?'application/javascript':'text/html'}})}catch{return new Response('Not found',{status:404})}}}};
+http.createServer(async(req,res)=>{try{let body='';for await(const c of req)body+=c;const result=await worker.fetch(new Request('http://localhost:8787'+req.url,{method:req.method,headers:req.headers,...(['PUT','POST'].includes(req.method)?{body}:{})}),env);res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()))}catch(e){res.writeHead(500);res.end(String(e))}}).listen(8787,'127.0.0.1',()=>console.log('test server ready'));

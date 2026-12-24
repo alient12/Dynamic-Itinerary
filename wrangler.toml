@@ -1,0 +1,11 @@
+name = "nord"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+[[d1_databases]]
+binding = "DB"
+database_name = "quebec-trip"
+database_id = "48adce3a-8c39-4c17-bc48-bd4032df76e6"
