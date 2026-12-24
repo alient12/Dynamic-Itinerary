@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "NORD — Trip planner",
+  "short_name": "NORD",
+  "description": "Your travel itinerary, map and shared checklist.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1822",
+  "theme_color": "#101f2a",
+  "icons": [
+    {"src": "/icons/nord-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/nord-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/nord-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
