@@ -1,5 +1,5 @@
 // Only public trip definitions and the shell are cached, never admin or room data.
-const CACHE='nord-trip-shell-v24';
+const CACHE='nord-trip-shell-v25';
 const INSTALL_ASSETS=['/manifest.webmanifest','/icons/nord-192.png','/icons/nord-512.png','/icons/nord-maskable.png','/icons/apple-touch-icon.png','/icons/favicon.png'];
 function configKey(u){if(u.pathname!=='/api/config')return null;const slug=u.searchParams.get('trip')||'';return !slug?'/api/config':/^[a-z0-9][a-z0-9-]{0,63}$/.test(slug)?'/api/config?trip='+slug:null}
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/',...INSTALL_ASSETS])).then(()=>self.skipWaiting())));

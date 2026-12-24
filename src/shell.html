@@ -308,6 +308,30 @@ body:has(.sheet[open]) .nav-wrap{visibility:hidden;pointer-events:none}
 .sheet-actions button{flex:1;min-height:44px;margin:0;touch-action:manipulation;pointer-events:auto}
 .sheet-actions button:not(:disabled):active{transform:scale(.98);filter:brightness(1.12)}
 .verify-actions{position:sticky;top:0;background:var(--surface);border-radius:14px;margin:0 0 10px;padding:6px;z-index:2}
+
+/* Install guide — separate from trip edit dialogs, using the active season. */
+#installGuideLink[hidden],#installNative[hidden],#installSharedNote[hidden]{display:none!important}
+.install-guide{position:fixed;inset:auto 0 0;width:min(100%,440px);max-width:100%;max-height:calc(100dvh - 24px);margin:0 auto;border:1px solid var(--line);border-bottom:0;border-radius:30px 30px 0 0;background:radial-gradient(ellipse at top,var(--surface2),transparent 65%),var(--bg);color:var(--ink);padding:23px 22px calc(22px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;box-shadow:0 -15px 80px #0007}
+.install-guide::backdrop{background:#070f18b8;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.install-guide[open]{animation:install-rise .36s cubic-bezier(.2,.8,.25,1) both}
+@keyframes install-rise{from{transform:translateY(35px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.install-guide[open]{animation:none}}
+.install-grip{width:34px;height:4px;border-radius:3px;background:var(--muted);opacity:.45;margin:-12px auto 20px}
+.install-brand{display:flex;align-items:center;gap:14px;margin-bottom:17px}
+.install-brand img{width:70px;height:70px;border-radius:18px;box-shadow:0 9px 24px #0004;border:1px solid #ffffff20;flex:none}
+.install-brand h2{font-size:25px;line-height:1.08;letter-spacing:-.045em;margin:4px 0 0;font-weight:720}
+.install-brand small{color:var(--ice);font-size:10px;letter-spacing:.23em;font-weight:720}
+.install-intro{font-size:13px;color:var(--muted);margin:0 0 19px;line-height:1.55}
+.install-steps{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}
+.install-steps li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.install-step-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:13px;background:var(--surface);color:var(--ice);border:1px solid var(--line)}
+.install-step-icon svg{width:23px;height:23px}
+.install-steps strong{display:block;font-size:14px;font-weight:650}
+.install-steps small{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.install-guide .primary{margin:8px 0 0;width:100%;min-height:46px}
+.install-later{width:100%;padding:14px 8px 3px;font-size:13px;color:var(--ice);min-height:44px}
+.install-note{font-size:11px;line-height:1.45;color:var(--muted);margin:0 0 10px}
+
 </style>
 </head>
 <body>
@@ -332,9 +356,19 @@ body:has(.sheet[open]) .nav-wrap{visibility:hidden;pointer-events:none}
 <section class="screen" id="overviewScreen"><div class="section-head"><h2>Quick overview</h2><div class="overview-tools"><small id="overviewCount"></small><button data-action="manageActivities" id="manageActivities">Manage</button><button class="add-activity" data-action="addActivity" aria-label="Add activity">+</button></div></div><p class="section-note">Swipe left or right to remove. Tap a checkmark to override.</p><div class="listcard" id="todos"></div></section>
 <section class="screen" id="packingScreen"><div class="section-head"><h2>Before you go</h2><div class="overview-tools"><small id="packingCount"></small><button id="managePacking" data-action="managePacking">Manage</button><button class="add-activity" data-action="addPacking" aria-label="Add checklist item">+</button></div></div><div class="progress" style="margin-bottom:12px"><span id="packProgress"></span></div><p class="section-note">Swipe left or right to remove an item.</p><div class="listcard" id="packing"></div></section>
 <section class="screen" id="ticketsScreen"><div class="section-head"><h2>Reservations</h2></div><div class="booking-list" id="bookings"></div><p class="note" id="bookingNote"></p><button class="secondary" id="resetBtn">Reset itinerary times and order</button></section>
-<div class="footer-note"><button class="creditbtn" data-action="credits">Photo credits</button> · <button class="creditbtn" data-action="adminOpen">Trip dashboard</button></div>
+<div class="footer-note"><button class="creditbtn" data-action="credits">Photo credits</button> · <button class="creditbtn" data-action="adminOpen">Trip dashboard</button><span id="installGuideLink" hidden> · <button class="creditbtn" id="installGuideOpen" type="button">Install NORD</button></span></div>
 </main>
 <div class="nav-wrap"><nav class="nav" aria-label="Trip views"><button data-view="timeline" class="active"><span class="nav-icon" data-nav-icon="clock"></span>Itinerary</button><button data-view="map"><span class="nav-icon" data-nav-icon="map"></span>Map</button><button data-view="overview"><span class="nav-icon" data-nav-icon="list"></span>Overview</button><button data-view="packing"><span class="nav-icon" data-nav-icon="bag"></span>Checklist</button><button data-view="tickets"><span class="nav-icon" data-nav-icon="ticket"></span>Bookings</button></nav></div>
 <dialog class="sheet" id="sheet"></dialog><div id="toast" class="toast" role="status"></div>
+<dialog class="install-guide" id="installGuide" aria-labelledby="installTitle">
+ <div class="install-grip" aria-hidden="true"></div>
+ <div class="install-brand"><img src="/icons/nord-192.png" alt="" width="70" height="70"><div><small>NORD.</small><h2 id="installTitle">Take NORD<br>with you.</h2></div></div>
+ <p class="install-intro">Add NORD to your home screen for quick access to your trip, without the browser bars.</p>
+ <ol class="install-steps" id="installSteps"></ol>
+ <p class="install-note" id="installPlatformNote"></p>
+ <p class="install-note" id="installSharedNote" hidden>If the installed app asks you to join your shared trip again, use the same private invitation link.</p>
+ <button class="primary" type="button" id="installNative" hidden>Install NORD</button>
+ <button class="install-later" type="button" id="installLater" autofocus>Continue in browser</button>
+</dialog>
 <!-- GENERATED SCRIPT -->
 </body></html>

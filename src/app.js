@@ -3,6 +3,8 @@ const $=id=>document.getElementById(id);
 const ICON={bus:'🚌',walk:'↗',bag:'▣',food:'🍴',landmark:'🏛',sled:'🛷',camera:'📷',hotel:'🏨',pool:'♒',spark:'✧',skate:'⛸',ticket:'🎟',ice:'❄'};
 
 const glyphs={
+ share:'<path d="M12 15V3m-4 4 4-4 4 4M8 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3"/>',
+ homeadd:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8m-4-4h8"/>',
  download:'<path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  list:'<path d="M10 6h10M10 12h10M10 18h10M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
@@ -601,6 +603,86 @@ document.addEventListener('click',async e=>{
  if(act==='mine'&&conflict&&confirm('Replace the other device’s shared edits with your local version?')){rev=conflict.revision;conflict=null;dirty=true;seq++;saveLocal();await sync();syncSheet();return}
 });
 for(const el of document.querySelectorAll('[data-nav-icon]'))el.innerHTML=glyph(el.dataset.navIcon);
+
+// Install guidance: no desktop nag, no automatic system prompt, and no trip data changes.
+const INSTALL_DISMISS_KEY='nord-install-dismiss-until';
+const INSTALL_DISMISS_MS=24*60*60*1000;
+function installPlatform(nav=navigator){
+ const ua=nav.userAgent||'';
+ if(/iPad|iPhone|iPod/i.test(ua)||(/Mac/i.test(nav.platform||'')&&nav.maxTouchPoints>1))return 'ios';
+ if(/Android/i.test(ua))return 'android';
+ return nav.userAgentData?.mobile||/Mobi/i.test(ua)?'mobile':null;
+}
+function installedDisplay(){
+ return navigator.standalone===true||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>window.matchMedia?.('(display-mode: '+mode+')')?.matches);
+}
+let installEvent=null,installSeen=false,installCompleted=false,installTimer;
+const installDevice=installPlatform();
+function installAllowed(){return !!installDevice&&window.isSecureContext===true&&location.protocol!=='file:'&&!installedDisplay()&&!installCompleted}
+function installStep(icon,title,detail){return '<li><span class="install-step-icon">'+glyph(icon)+'</span><div><strong>'+title+'</strong><small>'+detail+'</small></div></li>'}
+function renderInstallGuide(){
+ const ios=installDevice==='ios';
+ $('installSteps').innerHTML=ios?
+  installStep('share','Tap Share','In Safari’s toolbar or page menu.')+
+  installStep('homeadd','Add to Home Screen','Choose this option from the Share menu.')+
+  installStep('check','Tap Add','Enable Open as Web App if shown.'):
+  installStep('more','Open the browser menu','Tap the three dots near the address bar.')+
+  installStep('homeadd','Install app / Add to Home screen','Select the available option and confirm.');
+ $('installPlatformNote').textContent=ios?'If you don’t see Add to Home Screen, open NORD in Safari or edit the Share actions.':'You can also install manually from your browser menu.';
+ $('installNative').hidden=ios||!installEvent;
+ $('installSharedNote').hidden=!token;
+}
+function openInstallGuide(force=false){
+ if(!installAllowed()||!appReady)return false;
+ if($('installGuide').open)return true;
+ if($('sheet').open)return false;
+ if(!force&&(installSeen||Number(read(INSTALL_DISMISS_KEY,0))>Date.now()))return false;
+ renderInstallGuide();
+ $('installGuide').showModal();
+ installSeen=true;
+ return true;
+}
+function dismissInstallGuide(){
+ write(INSTALL_DISMISS_KEY,Date.now()+INSTALL_DISMISS_MS);
+ if($('installGuide').open)$('installGuide').close();
+}
+function scheduleInstallGuide(){
+ if(!installAllowed())return;
+ $('installGuideLink').hidden=false;
+ clearTimeout(installTimer);
+ installTimer=setTimeout(()=>openInstallGuide(),850);
+}
+if(installDevice&&window.isSecureContext===true&&location.protocol!=='file:'){
+ const guide=$('installGuide');
+ window.addEventListener('beforeinstallprompt',event=>{
+  if(!installAllowed()||installDevice==='ios')return;
+  event.preventDefault();installEvent=event;
+  if(guide.open)renderInstallGuide();
+ });
+ window.addEventListener('appinstalled',()=>{
+  installCompleted=true;installEvent=null;
+  $('installGuideLink').hidden=true;
+  if(guide.open)guide.close();
+ });
+ $('installGuideOpen').addEventListener('click',()=>openInstallGuide(true));
+ $('installLater').addEventListener('click',dismissInstallGuide);
+ guide.addEventListener('cancel',event=>{event.preventDefault();dismissInstallGuide()});
+ $('sheet').addEventListener('close',()=>{if(!installSeen&&installAllowed())scheduleInstallGuide()});
+ $('installNative').addEventListener('click',async()=>{
+  const pending=installEvent;if(!pending)return;
+  installEvent=null;$('installNative').disabled=true;
+  try{
+   await pending.prompt();
+   const choice=await pending.userChoice;
+   if(choice?.outcome==='accepted'){
+    installCompleted=true;$('installGuideLink').hidden=true;
+    if(guide.open)guide.close();
+   }else dismissInstallGuide();
+  }catch{if(guide.open)renderInstallGuide()}
+  finally{$('installNative').disabled=false;$('installNative').hidden=true}
+ });
+}
+
 async function boot(){
  if(location.protocol==='file:'){
   const localCatalog=read('nord-preview-catalog',null);const stored=localCatalog?.trips?.find(t=>t.id===localCatalog.defaultId)||read('nord-local-active-definition',null);
@@ -611,7 +693,7 @@ async function boot(){
   if(configSlug&&!/^[a-z0-9][a-z0-9-]{0,63}$/.test(configSlug))throw Error('Invalid trip name.');
   const res=await fetch('/api/config'+(configSlug?'?trip='+encodeURIComponent(configSlug):''),{cache:'no-cache'});
   if(!res.ok)throw Error('Trip JSON was not found.');
-  const raw=await res.json();if(configSlug&&raw.id!==configSlug)throw Error('Named trip ID must match its filename.');activateTrip(raw,{useHash:true});
+  const raw=await res.json();if(configSlug&&raw.id!==configSlug)throw Error('Named trip ID must match its filename.');activateTrip(raw,{useHash:true});scheduleInstallGuide();
   if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(reg=>reg.active?.postMessage({type:'cache-trip',path:'/api/config'+(configSlug?'?trip='+encodeURIComponent(configSlug):'')})).catch(()=>{});
  }catch(error){$('dayTitle').textContent='Unable to load trip';showSheet(sheetHead('Trip could not load')+'<p>'+esc(error.message)+'</p><p>Check the JSON file and reload the page.</p>');}
 }
